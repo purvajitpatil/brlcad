@@ -1,0 +1,94 @@
+# Dependabot configuration for BRL-CAD
+# This file configures automated dependency updates for the project.
+# See https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates
+
+version: 2
+updates:
+  # Python dependencies (pip) - for any Python scripts/tools
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "deps(pip)"
+      include: "scope"
+    reviewers:
+      - "brlcad-maintainers"
+    assignees:
+      - "brlcad-maintainers"
+    # Group related updates to reduce PR noise
+    groups:
+      numpy-stack:
+        patterns:
+          - "numpy"
+          - "scipy"
+          - "scikit-*"
+          - "pandas"
+          - "matplotlib"
+      ml-frameworks:
+        patterns:
+          - "tensorflow*"
+      dev-tools:
+        patterns:
+          - "pytest*"
+          - "ruff"
+          - "black"
+          - "pydantic"
+          - "pyyaml"
+    # Allow updating to latest compatible versions
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+    # Ignore major version updates that might break compatibility
+    ignore:
+      - dependency-name: "tensorflow"
+        update-type: "version-update:semver-major"
+      - dependency-name: "numpy"
+        update-type: "version-update:semver-major"
+
+  # GitHub Actions dependencies
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:30"
+      timezone: "UTC"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "deps(gha)"
+      include: "scope"
+    reviewers:
+      - "brlcad-maintainers"
+    assignees:
+      - "brlcad-maintainers"
+
+  # Docker dependencies (if Dockerfile exists)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "docker"
+    commit-message:
+      prefix: "deps(docker)"
+      include: "scope"
+    reviewers:
+      - "brlcad-maintainers"
+    assignees:
+      - "brlcad-maintainers"
